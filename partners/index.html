@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Agency White-Label Production Desk | Zhendao Industrial Studio</title>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<style>
+:root {
+  --bg: #FAF7EF;
+  --surface: #FFFFFF;
+  --warm: #F2ECE0;
+  --ink: #163835;
+  --ink-deep: #0F2826;
+  --text: #1E2422;
+  --muted: #556560;
+  --line: #DDD6C6;
+  --accent: #C85D37;
+  --accent-hover: #AE4B28;
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 247, 239, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  gap: 20px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  font-size: 17px;
+}
+.brand small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.nav { display: flex; gap: 26px; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+.nav a { text-decoration: none; }
+.nav a:hover { color: var(--ink); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--ink);
+  color: #FAF7EF;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease;
+}
+.btn:hover { background: var(--ink-deep); }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.btn.accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: var(--warm); }
+
+/* Hero */
+.hero { padding: 64px 0 52px; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 40px;
+  align-items: center;
+}
+.eyebrow {
+  font: 700 12px var(--mono);
+  color: var(--accent);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+h1 {
+  font-size: clamp(32px, 4.1vw, 50px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+.lead {
+  font-size: 18px;
+  color: #35423E;
+  margin-bottom: 26px;
+  max-width: 560px;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.trust-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.trust-item strong { display: block; font: 700 18px var(--mono); color: var(--ink); }
+.trust-item span { font-size: 13px; color: var(--muted); line-height: 1.4; display: block; }
+
+/* Before/After Slider Stage */
+.compare-card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 18px 44px rgba(22, 56, 53, 0.08);
+}
+.ba-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #FFFFFF;
+  user-select: none;
+}
+.ba-viewport img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 360ms cubic-bezier(.16,1,.3,1);
+}
+.ba-before-wrap {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 50% 0 0);
+}
+.ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2.5px;
+  background: var(--ink);
+  pointer-events: none;
+}
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #FAF7EF;
+  font: 700 13px var(--mono);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,.28);
+  pointer-events: none;
+}
+.ba-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 5;
+}
+.ba-badge {
+  position: absolute;
+  top: 12px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 4;
+  pointer-events: none;
+}
+.ba-badge.left { left: 12px; background: rgba(22, 56, 53, 0.88); color: #FAF7EF; }
+.ba-badge.right { right: 12px; background: rgba(200, 93, 55, 0.92); color: #FFFFFF; }
+.loupe-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  background: var(--warm);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip.active { background: var(--ink); color: #FAF7EF; border-color: var(--ink); }
+.loupe-caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+/* Sections */
+section.sec { padding: 68px 0; border-top: 1px solid var(--line); }
+section.sec.alt { background: var(--warm); }
+.sec-head { max-width: 720px; margin-bottom: 36px; }
+h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.sec-sub { font-size: 16.5px; color: var(--muted); }
+
+/* 1-to-4 Switcher */
+.out-grid {
+  display: grid;
+  grid-template-columns: 0.38fr 0.62fr;
+  gap: 24px;
+}
+.out-tabs { display: flex; flex-direction: column; gap: 10px; }
+.out-tab {
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px 18px;
+  cursor: pointer;
+}
+.out-tab strong { display: block; font-size: 16px; color: var(--ink); }
+.out-tab span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+.out-tab.active { background: var(--ink); border-color: var(--ink); }
+.out-tab.active strong { color: #F2AD88; }
+.out-tab.active span { color: #DAE5E2; }
+.out-panel {
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+.out-panel h3 { font-size: 22px; color: var(--ink); margin-bottom: 8px; }
+.out-panel p { font-size: 15.5px; color: #2D3835; }
+.out-bullets { padding-left: 18px; margin-top: 12px; display: grid; gap: 6px; font-size: 14.5px; color: #2D3835; }
+.spec-bar {
+  background: var(--warm);
+  border-radius: 9px;
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Cards & Modules */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card.dark { background: var(--ink); color: #FAF7EF; border-color: var(--ink); }
+.card h3 { font-size: 19px; color: var(--ink); margin-bottom: 8px; }
+.card.dark h3 { color: #F2AD88; }
+.card p { font-size: 14.8px; color: #36433F; }
+.card.dark p { color: #DCE7E4; }
+.price-tag { font: 700 26px var(--mono); color: var(--accent); margin: 8px 0 10px; }
+.card.dark .price-tag { color: #F2AD88; }
+.card ul { padding-left: 18px; margin: 12px 0 18px; display: grid; gap: 6px; font-size: 14.2px; }
+
+/* Turnkey Banner */
+.turnkey-box {
+  margin-top: 26px;
+  background: linear-gradient(135deg, #122E2B 0%, #183E3B 100%);
+  color: #FAF7EF;
+  border-radius: 14px;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
+  align-items: center;
+  border: 2px solid var(--accent);
+}
+.turnkey-box h3 { font-size: 26px; color: #FFFFFF; margin-bottom: 8px; }
+.turnkey-box ul { padding-left: 18px; margin-top: 12px; display: grid; gap: 6px; color: #DFEAE7; font-size: 15px; }
+.turnkey-price-col {
+  background: rgba(250, 247, 239, 0.08);
+  border: 1px solid rgba(250, 247, 239, 0.2);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+/* Process Steps */
+.step-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.step-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+}
+.step-num { font: 700 13px var(--mono); color: var(--accent); margin-bottom: 6px; }
+.step-card h3 { font-size: 17px; color: var(--ink); margin-bottom: 6px; }
+.step-card p { font-size: 14px; color: var(--muted); }
+
+/* FAQ */
+.faq-list { display: grid; gap: 12px; max-width: 880px; }
+details.faq {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+details.faq summary {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+  cursor: pointer;
+}
+details.faq p { margin-top: 10px; font-size: 14.8px; color: #36433F; }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 32, 30, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 90;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: var(--bg);
+  border-radius: 14px;
+  max-width: 600px;
+  width: 100%;
+  padding: 28px;
+  border: 1px solid var(--line);
+}
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  font: inherit;
+  font-size: 14.5px;
+}
+
+footer {
+  background: var(--ink-deep);
+  color: #C7D6D2;
+  padding: 44px 0;
+  font-size: 14px;
+}
+.foot-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+@media (max-width: 920px) {
+  .hero-grid, .out-grid, .grid-3, .grid-2, .turnkey-box, .step-grid { grid-template-columns: 1fr; }
+  .nav { display: none; }
+  .trust-strip { grid-template-columns: 1fr; gap: 10px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="/partners/" class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="36" height="36" role="img" aria-label="Zhendao Studio mark">
+  <defs><rect id="d" width="12" height="12" rx="1.4" fill="#163835"/></defs>
+  <g transform="translate(14 30) scale(.8)">
+    <use href="#d" x="0" y="0"/><use href="#d" x="19" y="0"/><use href="#d" x="38" y="0"/><use href="#d" x="57" y="0"/><use href="#d" x="76" y="0"/><use href="#d" x="95" y="0"/><use href="#d" x="114" y="0"/>
+    <use href="#d" x="0" y="19"/><use href="#d" x="19" y="19"/><use href="#d" x="38" y="19"/><use href="#d" x="57" y="19"/><use href="#d" x="76" y="19"/><use href="#d" x="95" y="19"/><use href="#d" x="114" y="19"/>
+    <use href="#d" x="0" y="38"/><use href="#d" x="19" y="38"/><use href="#d" x="38" y="38"/><use href="#d" x="57" y="38"/><use href="#d" x="76" y="38"/><use href="#d" x="95" y="38"/><use href="#d" x="114" y="38"/>
+    <use href="#d" x="0" y="57"/><use href="#d" x="19" y="57"/><use href="#d" x="38" y="57"/><use href="#d" x="57" y="57"/><use href="#d" x="76" y="57"/><use href="#d" x="95" y="57"/><use href="#d" x="114" y="57"/>
+    <use href="#d" x="0" y="76"/><use href="#d" x="19" y="76"/><use href="#d" x="38" y="76"/><use href="#d" x="57" y="76"/><use href="#d" x="76" y="76"/><use href="#d" x="95" y="76"/><use href="#d" x="114" y="76"/>
+    <use href="#d" x="0" y="95"/><use href="#d" x="19" y="95"/><use href="#d" x="38" y="95"/><use href="#d" x="57" y="95"/><use href="#d" x="76" y="95"/><use href="#d" x="95" y="95"/><use href="#d" x="114" y="95"/>
+    <use href="#d" x="0" y="114"/><use href="#d" x="19" y="114"/><use href="#d" x="38" y="114"/><use href="#d" x="57" y="114"/><use href="#d" x="76" y="114"/><use href="#d" x="95" y="114"/><use href="#d" x="114" y="114"/>
+  </g>
+  <rect x="120" y="16" width="12" height="12" rx="1.4" fill="#C85D37"/>
+</svg>
+      <span>ZHENDAO PARTNER DESK<small>Strict NDA White-Label Fulfillment</small></span>
+    </a>
+    <a href="mailto:hello@zhendao.tech?subject=Agency%20White-Label%20Test%20Sprint%20(%241%2C800)" class="btn accent">Book 5-Day Agency Sprint ($1,800)</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Private Partner Briefing · Unlisted Agency Desk</div>
+        <h1>Clear Your Industrial &amp; Furniture Client Backlog in 5 Business Days.</h1>
+        <p class="lead">Built exclusively for US, UK, EU, and Australian B2B web &amp; branding agencies. Send us your client’s raw workshop photos and spec sheets—we return photorealistic architectural scenes, clean static Astro/HTML product pages, and press-ready catalog spreads under your agency’s banner.</p>
+        <div class="hero-actions">
+          <a href="mailto:hello@zhendao.tech?subject=Agency%205-Day%20White-Label%20Sprint%20(%241%2C800)" class="btn accent">Reserve 5-Day Sprint — $1,800</a>
+          <a href="/" class="btn ghost">View Live Structural Slider Demo ↗</a>
+        </div>
+        <div class="trust-strip">
+          <div class="trust-item">
+            <strong>Invisible NDA</strong>
+            <span>Unbranded deliverables, clean Git commits, zero end-client contact</span>
+          </div>
+          <div class="trust-item">
+            <strong>3.5x–5x Margin</strong>
+            <span>Wholesale rates engineered for $7k–$18k agency client retainers</span>
+          </div>
+          <div class="trust-item">
+            <strong>1-SKU Sign-Off</strong>
+            <span>Approve 1 hero SKU within 48h before we render the remaining batch</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-card">
+        <img src="/assets/terrace-scene.jpg" alt="White-label architectural furniture render" style="width:100%;border-radius:10px;display:block">
+        <p class="loupe-caption">Unbranded delivery: layered WebP/TIFF scenes, print-ready PDF/X-4 spreads, and clean static HTML/Astro components.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Wholesale Partner Packages</div>
+        <h2>Fixed Wholesale Pricing. Zero Hiring Overhead.</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <div class="eyebrow">Starter Overflow Pack · 5 Business Days</div>
+            <h3>5-Day White-Label Visual + Microsite Sprint</h3>
+            <div class="price-tag">$1,800</div>
+            <p>Ideal for testing our production speed on an active manufacturing, furniture, building-materials, or equipment account.</p>
+            <ul>
+              <li>Up to 6 standard SKUs (20 photorealistic architectural &amp; detail renders)</li>
+              <li>Responsive static product showcase &amp; 1-click printable spec sheet</li>
+              <li>1-SKU style &amp; geometry check within 48 hours</li>
+              <li>Delivered in unbranded folders ready for your client presentation</li>
+            </ul>
+          </div>
+          <a href="mailto:hello@zhendao.tech?subject=5-Day%20White-Label%20Sprint%20(%241%2C800)" class="btn accent">Request Sprint Slot →</a>
+        </div>
+
+        <div class="card dark">
+          <div>
+            <div class="eyebrow" style="color:#F2AD88">Full Client Project · ~15 Business Days</div>
+            <h3>Full White-Label B2B Web + 24-Page Catalog Build</h3>
+            <div class="price-tag">$8,800</div>
+            <p>Complete back-office fulfillment for agencies selling $18,000–$35,000 industrial rebrands and website overhauls.</p>
+            <ul>
+              <li>12 standard SKUs × 4 architectural &amp; macro renders (48 images)</li>
+              <li>Full multi-page static B2B website + model-tagged RFQ + JSON-LD</li>
+              <li>24-page 300-DPI CMYK trade show print catalog layout</li>
+              <li>2 consolidated agency revision rounds + clean repo handoff</li>
+            </ul>
+          </div>
+          <a href="mailto:hello@zhendao.tech?subject=Full%20White-Label%20Build%20(%248%2C800)" class="btn accent">Discuss Agency Partnership →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div><strong style="color:#FFFFFF">Zhendao Partner Desk</strong> · Strict Non-Solicitation &amp; White-Label Production</div>
+    <div>Agency Desk: <a href="mailto:hello@zhendao.tech" class="mono" style="color:#F2AD88">hello@zhendao.tech</a></div>
+  </div>
+</footer>
+</body>
+</html>

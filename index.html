@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zhendao Industrial Studio | Product Visuals, Spec-Sheet Websites &amp; Print Catalogs</title>
+<meta name="description" content="Turn raw factory product photos and spec tables into photorealistic architectural scenes, fast static B2B websites with 1-click PDF spec sheets, and 300-DPI print catalogs.">
+<link rel="canonical" href="https://zhendao.tech/">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<meta property="og:title" content="Zhendao Industrial Studio | B2B Product Visuals &amp; Spec-Sheet Web Engineering">
+<meta property="og:description" content="One verified product specification table powers your B2B website, downloadable spec sheets, and 300-DPI trade show catalog. Verify 1 SKU in 72 hours first.">
+<meta property="og:url" content="https://zhendao.tech/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://zhendao.tech/#studio",
+      "name": "Zhendao Industrial Studio",
+      "url": "https://zhendao.tech/",
+      "email": "hello@zhendao.tech",
+      "description": "Industrial and commercial furniture product scene visualization, static B2B spec-sheet websites, and 300-DPI print-ready trade show catalogs.",
+      "knowsAbout": [
+        "Commercial Furniture Product Visualization",
+        "Static B2B Manufacturing Websites",
+        "Printable Technical Specification Sheets",
+        "300-DPI CMYK Trade Show Catalogs",
+        "Structured Technical Data for Search and AI Discovery"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://zhendao.tech/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do you prevent structural distortion on technical furniture or equipment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every project begins with a 1-SKU pilot verified against your workshop reference photos and dimension drawings. If joinery, welds, or rear angles are unclear in source photos, we request a quick smartphone reshot rather than guessing geometry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we own the website source code and domain without recurring platform lock-in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We build clean static web architectures with zero proprietary CMS lock-in. Upon final sign-off, you receive the complete Git repository, image masters, print files, and a 15-minute walkthrough video."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root {
+  --bg: #FAF7EF;
+  --surface: #FFFFFF;
+  --warm: #F2ECE0;
+  --ink: #163835;
+  --ink-deep: #0F2826;
+  --text: #1E2422;
+  --muted: #556560;
+  --line: #DDD6C6;
+  --accent: #C85D37;
+  --accent-hover: #AE4B28;
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 247, 239, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  gap: 20px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  font-size: 17px;
+}
+.brand small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.nav { display: flex; gap: 26px; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+.nav a { text-decoration: none; }
+.nav a:hover { color: var(--ink); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--ink);
+  color: #FAF7EF;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease;
+}
+.btn:hover { background: var(--ink-deep); }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.btn.accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: var(--warm); }
+
+/* Hero */
+.hero { padding: 64px 0 52px; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 40px;
+  align-items: center;
+}
+.eyebrow {
+  font: 700 12px var(--mono);
+  color: var(--accent);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+h1 {
+  font-size: clamp(32px, 4.1vw, 50px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+.lead {
+  font-size: 18px;
+  color: #35423E;
+  margin-bottom: 26px;
+  max-width: 560px;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.trust-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.trust-item strong { display: block; font: 700 18px var(--mono); color: var(--ink); }
+.trust-item span { font-size: 13px; color: var(--muted); line-height: 1.4; display: block; }
+
+/* Before/After Slider Stage */
+.compare-card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 18px 44px rgba(22, 56, 53, 0.08);
+}
+.ba-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #FFFFFF;
+  user-select: none;
+}
+.ba-viewport img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 360ms cubic-bezier(.16,1,.3,1);
+}
+.ba-before-wrap {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 50% 0 0);
+}
+.ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2.5px;
+  background: var(--ink);
+  pointer-events: none;
+}
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #FAF7EF;
+  font: 700 13px var(--mono);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,.28);
+  pointer-events: none;
+}
+.ba-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 5;
+}
+.ba-badge {
+  position: absolute;
+  top: 12px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 4;
+  pointer-events: none;
+}
+.ba-badge.left { left: 12px; background: rgba(22, 56, 53, 0.88); color: #FAF7EF; }
+.ba-badge.right { right: 12px; background: rgba(200, 93, 55, 0.92); color: #FFFFFF; }
+.loupe-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  background: var(--warm);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip.active { background: var(--ink); color: #FAF7EF; border-color: var(--ink); }
+.loupe-caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+/* Sections */
+section.sec { padding: 68px 0; border-top: 1px solid var(--line); }
+section.sec.alt { background: var(--warm); }
+.sec-head { max-width: 720px; margin-bottom: 36px; }
+h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.sec-sub { font-size: 16.5px; color: var(--muted); }
+
+/* 1-to-4 Switcher */
+.out-grid {
+  display: grid;
+  grid-template-columns: 0.38fr 0.62fr;
+  gap: 24px;
+}
+.out-tabs { display: flex; flex-direction: column; gap: 10px; }
+.out-tab {
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px 18px;
+  cursor: pointer;
+}
+.out-tab strong { display: block; font-size: 16px; color: var(--ink); }
+.out-tab span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+.out-tab.active { background: var(--ink); border-color: var(--ink); }
+.out-tab.active strong { color: #F2AD88; }
+.out-tab.active span { color: #DAE5E2; }
+.out-panel {
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+.out-panel h3 { font-size: 22px; color: var(--ink); margin-bottom: 8px; }
+.out-panel p { font-size: 15.5px; color: #2D3835; }
+.out-bullets { padding-left: 18px; margin-top: 12px; display: grid; gap: 6px; font-size: 14.5px; color: #2D3835; }
+.spec-bar {
+  background: var(--warm);
+  border-radius: 9px;
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Cards & Modules */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card.dark { background: var(--ink); color: #FAF7EF; border-color: var(--ink); }
+.card h3 { font-size: 19px; color: var(--ink); margin-bottom: 8px; }
+.card.dark h3 { color: #F2AD88; }
+.card p { font-size: 14.8px; color: #36433F; }
+.card.dark p { color: #DCE7E4; }
+.price-tag { font: 700 26px var(--mono); color: var(--accent); margin: 8px 0 10px; }
+.card.dark .price-tag { color: #F2AD88; }
+.card ul { padding-left: 18px; margin: 12px 0 18px; display: grid; gap: 6px; font-size: 14.2px; }
+
+/* Turnkey Banner */
+.turnkey-box {
+  margin-top: 26px;
+  background: linear-gradient(135deg, #122E2B 0%, #183E3B 100%);
+  color: #FAF7EF;
+  border-radius: 14px;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
+  align-items: center;
+  border: 2px solid var(--accent);
+}
+.turnkey-box h3 { font-size: 26px; color: #FFFFFF; margin-bottom: 8px; }
+.turnkey-box ul { padding-left: 18px; margin-top: 12px; display: grid; gap: 6px; color: #DFEAE7; font-size: 15px; }
+.turnkey-price-col {
+  background: rgba(250, 247, 239, 0.08);
+  border: 1px solid rgba(250, 247, 239, 0.2);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+/* Process Steps */
+.step-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.step-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+}
+.step-num { font: 700 13px var(--mono); color: var(--accent); margin-bottom: 6px; }
+.step-card h3 { font-size: 17px; color: var(--ink); margin-bottom: 6px; }
+.step-card p { font-size: 14px; color: var(--muted); }
+
+/* FAQ */
+.faq-list { display: grid; gap: 12px; max-width: 880px; }
+details.faq {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+details.faq summary {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+  cursor: pointer;
+}
+details.faq p { margin-top: 10px; font-size: 14.8px; color: #36433F; }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 32, 30, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 90;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: var(--bg);
+  border-radius: 14px;
+  max-width: 600px;
+  width: 100%;
+  padding: 28px;
+  border: 1px solid var(--line);
+}
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  font: inherit;
+  font-size: 14.5px;
+}
+
+footer {
+  background: var(--ink-deep);
+  color: #C7D6D2;
+  padding: 44px 0;
+  font-size: 14px;
+}
+.foot-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+@media (max-width: 920px) {
+  .hero-grid, .out-grid, .grid-3, .grid-2, .turnkey-box, .step-grid { grid-template-columns: 1fr; }
+  .nav { display: none; }
+  .trust-strip { grid-template-columns: 1fr; gap: 10px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="/" class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="36" height="36" role="img" aria-label="Zhendao Studio mark">
+  <defs><rect id="d" width="12" height="12" rx="1.4" fill="#163835"/></defs>
+  <g transform="translate(14 30) scale(.8)">
+    <use href="#d" x="0" y="0"/><use href="#d" x="19" y="0"/><use href="#d" x="38" y="0"/><use href="#d" x="57" y="0"/><use href="#d" x="76" y="0"/><use href="#d" x="95" y="0"/><use href="#d" x="114" y="0"/>
+    <use href="#d" x="0" y="19"/><use href="#d" x="19" y="19"/><use href="#d" x="38" y="19"/><use href="#d" x="57" y="19"/><use href="#d" x="76" y="19"/><use href="#d" x="95" y="19"/><use href="#d" x="114" y="19"/>
+    <use href="#d" x="0" y="38"/><use href="#d" x="19" y="38"/><use href="#d" x="38" y="38"/><use href="#d" x="57" y="38"/><use href="#d" x="76" y="38"/><use href="#d" x="95" y="38"/><use href="#d" x="114" y="38"/>
+    <use href="#d" x="0" y="57"/><use href="#d" x="19" y="57"/><use href="#d" x="38" y="57"/><use href="#d" x="57" y="57"/><use href="#d" x="76" y="57"/><use href="#d" x="95" y="57"/><use href="#d" x="114" y="57"/>
+    <use href="#d" x="0" y="76"/><use href="#d" x="19" y="76"/><use href="#d" x="38" y="76"/><use href="#d" x="57" y="76"/><use href="#d" x="76" y="76"/><use href="#d" x="95" y="76"/><use href="#d" x="114" y="76"/>
+    <use href="#d" x="0" y="95"/><use href="#d" x="19" y="95"/><use href="#d" x="38" y="95"/><use href="#d" x="57" y="95"/><use href="#d" x="76" y="95"/><use href="#d" x="95" y="95"/><use href="#d" x="114" y="95"/>
+    <use href="#d" x="0" y="114"/><use href="#d" x="19" y="114"/><use href="#d" x="38" y="114"/><use href="#d" x="57" y="114"/><use href="#d" x="76" y="114"/><use href="#d" x="95" y="114"/><use href="#d" x="114" y="114"/>
+  </g>
+  <rect x="120" y="16" width="12" height="12" rx="1.4" fill="#C85D37"/>
+</svg>
+      <span>ZHENDAO STUDIO<small>Industrial Visuals &amp; Spec-Sheet Web</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#proof">Structural Proof</a>
+      <a href="#outputs">4-in-1 Deliverables</a>
+      <a href="#pricing">Unbundled &amp; Turnkey Pricing</a>
+      <a href="#process">5-Gate Process</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button type="button" class="btn accent" data-open-modal="1-SKU 72h Proof Pilot ($499)">Start 1-SKU Pilot ($499)</button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="proof">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">For Furniture, Architectural &amp; Industrial Manufacturers</div>
+        <h1>Workshop Photos In.<br>Spec-Ready Website &amp; Print Catalog Out.</h1>
+        <p class="lead">Stop juggling separate photo studios, print designers, and slow web agencies. We turn your verified product photos and spec sheets into architectural lifestyle scenes, a fast B2B website with 1-click printable spec sheets, and a 300-DPI trade show catalog.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn accent" data-open-modal="1-SKU 72h Proof Pilot ($499)">Test 1 Flagship SKU in 72h — $499</button>
+          <button type="button" class="btn ghost" id="btn-hero-spec">Download Sample Spec Sheet ↓</button>
+        </div>
+        <div class="trust-strip">
+          <div class="trust-item">
+            <strong>100% Credited</strong>
+            <span>$499 1-SKU pilot applies in full toward any module or turnkey build</span>
+          </div>
+          <div class="trust-item">
+            <strong>$0 Lock-In</strong>
+            <span>Full static source code, raw renders &amp; print files handed to your team</span>
+          </div>
+          <div class="trust-item">
+            <strong>~3 Weeks</strong>
+            <span>Planned 8-SKU turnkey timeline after reference photos &amp; specs are confirmed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Drag Comparison + Structural Zoom -->
+      <div class="compare-card">
+        <div class="ba-viewport" id="ba-stage">
+          <img src="/assets/terrace-scene.jpg" id="ba-after" alt="Completed Mediterranean terrace architectural product scene">
+          <div class="ba-before-wrap" id="ba-clip">
+            <img src="/assets/raw-workshop.jpg" id="ba-before" alt="Original factory floor reference photo submitted by manufacturer">
+          </div>
+          <span class="ba-badge left">1. Factory Reference Photo</span>
+          <span class="ba-badge right">2. Architectural Scene Output</span>
+          <div class="ba-divider" id="ba-line"></div>
+          <div class="ba-handle" id="ba-knob">&lt;/&gt;</div>
+          <input type="range" class="ba-range" id="ba-slider" min="5" max="95" value="46" aria-label="Drag left or right to compare factory photo and finished architectural scene">
+        </div>
+        <div class="loupe-bar">
+          <div class="chip-row" id="zoom-chips">
+            <button type="button" class="chip active" data-z="1" data-org="50% 55%" data-note="Drag slider to compare: overall sofa, armchair, and coffee-table proportions match factory geometry.">Full Proportion</button>
+            <button type="button" class="chip" data-z="1.32" data-org="22% 68%" data-note="Armrest &amp; mesh check: teak armrest curvature and breathable side-mesh weave verified against physical sample.">Inspect Armrest &amp; Mesh</button>
+            <button type="button" class="chip" data-z="1.32" data-org="48% 82%" data-note="Frame &amp; leg angle check: tapered powder-coated aluminum legs and clearance height preserved without distortion.">Inspect Leg Geometry</button>
+          </div>
+        </div>
+        <p class="loupe-caption" id="zoom-note">Drag slider to compare: overall sofa, armchair, and coffee-table proportions match factory geometry.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 SOURCE TABLE -> 4 SALES ASSETS -->
+  <section class="sec alt" id="outputs">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Single Verified Technical Source</div>
+        <h2>Verify Your Dimensions Once. Deploy Across Four Sales Channels.</h2>
+        <p class="sec-sub">Commercial buyers compare 5–8 suppliers on desktop monitors before ever sending an inquiry. We structure your dimensions, materials, MOQ, and lead times once—and format each deliverable natively.</p>
+      </div>
+
+      <div class="out-grid">
+        <div class="out-tabs" id="out-tabs">
+          <button type="button" class="out-tab active" data-out="web">
+            <strong>01 · Static B2B Product &amp; RFQ Website</strong>
+            <span>Fast desktop comparison, 1-click spec sheet, model-tagged inquiry</span>
+          </button>
+          <button type="button" class="out-tab" data-out="print">
+            <strong>02 · 300-DPI CMYK Trade Show Catalog</strong>
+            <span>24-page print-ready layout with 3mm bleed; physical proof advised before press</span>
+          </button>
+          <button type="button" class="out-tab" data-out="dist">
+            <strong>03 · Distributor &amp; B2B Portal Media Kit</strong>
+            <span>Pre-cropped hero galleries, macro texture shots &amp; dimension diagrams</span>
+          </button>
+          <button type="button" class="out-tab" data-out="ai">
+            <strong>04 · Search &amp; AI Specification Layer</strong>
+            <span>Clean HTML tables, JSON-LD &amp; llms.txt readable by Google, Bing &amp; AI buyers</span>
+          </button>
+        </div>
+
+        <div class="out-panel">
+          <div>
+            <div class="eyebrow" id="out-kicker">DELIVERABLE 01 · B2B PRODUCT PAGE</div>
+            <h3 id="out-title">Built for Commercial Buyers Who Need Specs in 90 Seconds</h3>
+            <p id="out-desc">Hospitality procurement teams and distributors hate emailing just to ask seat height or carton CBM. Every product page pairs high-resolution architectural scenes with clear metric/imperial dimensions, frame finish specs, and a model-prepopulated RFQ form.</p>
+            <ul class="out-bullets" id="out-list">
+              <li>Zero-bloat static architecture: loads rapidly across North America and Europe</li>
+              <li>One-click printable A4/Letter specification sheet for internal buyer sign-off</li>
+              <li>Simple spreadsheet-like content editor + 15-minute screen-recorded handoff</li>
+            </ul>
+          </div>
+          <div class="spec-bar">
+            <span class="mono" style="font-size:13px;font-weight:700;color:var(--ink)" id="out-meta">Sample Model: TK-LS04 Teak &amp; Aluminum 4-Piece Lounge Set</span>
+            <button type="button" class="btn accent" id="btn-panel-spec">Download Printable Spec Sheet</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNBUNDLED 6 MODULES + TURNKEY BUNDLE -->
+  <section class="sec" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Transparent Scope &amp; Fixed Pricing</div>
+        <h2>Commission Individual Modules—or the Complete Turnkey System.</h2>
+        <p class="sec-sub">1 Standard SKU = 1 fixed physical structure in 1 primary finish/colorway (4 renders: hero scene, secondary angle, detail closeup, dimension diagram). Additional colorways on the same frame are $85/color.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <div class="eyebrow">Module 01 · Strategy</div>
+            <h3>Buyer FAQ &amp; Competitor Tear-Down</h3>
+            <div class="price-tag">$1,200</div>
+            <p>Benchmark 5 established category leaders in your target market and structure the top 20 procurement questions before design starts.</p>
+          </div>
+          <ul>
+            <li>5-competitor merchandising &amp; spec audit</li>
+            <li>20 buyer FAQ answers drafted in native English</li>
+            <li>Page sitemap &amp; conversion wireframe</li>
+          </ul>
+          <button type="button" class="btn ghost" data-open-modal="Module 01: Buyer FAQ & Competitor Audit ($1,200)">Select Module 01</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="eyebrow">Module 02 · Visual Production</div>
+            <h3>8-SKU Architectural Scene Pack</h3>
+            <div class="price-tag">$3,600</div>
+            <p>Replace sterile cutout photos with realistic residential, hospitality, or industrial environments without shipping heavy samples.</p>
+          </div>
+          <ul>
+            <li>8 standard SKUs × 4 high-res visuals (32 images)</li>
+            <li>1-SKU pilot approved first before batching</li>
+            <li>WebP + uncompressed TIFF/PNG masters</li>
+          </ul>
+          <button type="button" class="btn ghost" data-open-modal="Module 02: 8-SKU Architectural Scene Pack ($3,600)">Select Module 02</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="eyebrow">Module 03 · Trade Show Print</div>
+            <h3>24-Page Print-Ready Catalog</h3>
+            <div class="price-tag">$2,400</div>
+            <p>Press-ready PDF layout engineered for High Point, Salone, Cologne, or regional distributor binders.</p>
+          </div>
+          <ul>
+            <li>24 pages, 300-DPI CMYK with 3mm bleed</li>
+            <li>Clean spec matrices &amp; finish swatch callouts</li>
+            <li>Editable source package (printing billed by press)</li>
+          </ul>
+          <button type="button" class="btn ghost" data-open-modal="Module 03: 24-Page Print Catalog ($2,400)">Select Module 03</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="eyebrow">Module 04 · Web Engineering</div>
+            <h3>Static B2B Website + Spec Sheets</h3>
+            <div class="price-tag">$5,800</div>
+            <p>For manufacturers who already have strong photography and need a modern, zero-lock-in B2B website that converts inquiries.</p>
+          </div>
+          <ul>
+            <li>Up to 15 SKUs structured with 1-click spec sheets</li>
+            <li>Model-tagged RFQ routing to your sales inbox</li>
+            <li>100% Git code ownership + 15-min training video</li>
+          </ul>
+          <button type="button" class="btn ghost" data-open-modal="Module 04: Static B2B Website ($5,800)">Select Module 04</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="eyebrow">Module 05 · Technical Discovery</div>
+            <h3>Search &amp; AI Spec Indexing Pack</h3>
+            <div class="price-tag">$1,800</div>
+            <p>Structure your technical parameters so procurement engineers searching on Google, Bing, ChatGPT, or Perplexity can read accurate specs.</p>
+          </div>
+          <ul>
+            <li>Product &amp; FAQ JSON-LD structured schema</li>
+            <li>Dedicated /llms.txt technical summary</li>
+            <li>Search Console &amp; Bing Webmaster submission</li>
+          </ul>
+          <button type="button" class="btn ghost" data-open-modal="Module 05: Search & AI Spec Indexing ($1,800)">Select Module 05</button>
+        </div>
+
+        <div class="card dark">
+          <div>
+            <div class="eyebrow" style="color:#F2AD88">Low-Risk Entry · 72 Hours</div>
+            <h3>1-SKU Proof Pilot</h3>
+            <div class="price-tag">$499</div>
+            <p>Send clear workshop photos and dimensions for one flagship product. Judge our structural fidelity and live web spec page firsthand.</p>
+          </div>
+          <ul>
+            <li>2 architectural scenes + 1 detail shot for 1 SKU</li>
+            <li>Live hosted single-product spec &amp; PDF demo page</li>
+            <li>100% credited if you upgrade within 60 days</li>
+          </ul>
+          <button type="button" class="btn accent" data-open-modal="1-SKU 72h Proof Pilot ($499)">Book $499 Pilot →</button>
+        </div>
+      </div>
+
+      <!-- Turnkey Flagship -->
+      <div class="turnkey-box">
+        <div>
+          <div class="eyebrow" style="color:#F2AD88">Most Popular · Complete Flagship Upgrade</div>
+          <h3>Full 8-SKU Turnkey System (Modules 01–05 Combined)</h3>
+          <p style="color:#D5E3DF;font-size:15.5px">One accountable project lead coordinates competitor benchmarking, 8-SKU scene production, 24-page print catalog, full static B2B website, and AI/search technical indexing—saving $1,800 versus commissioning modules separately.</p>
+          <ul>
+            <li>Includes up to 15 additional legacy SKUs formatted cleanly using your existing qualified photos</li>
+            <li>2 consolidated revision rounds included; any studio error against approved specs is corrected free</li>
+            <li>Milestone billing tied to deliverables: 60% kickoff · 30% watermarked preview · 10% final code handoff</li>
+          </ul>
+        </div>
+        <div class="turnkey-price-col">
+          <div class="mono" style="font-size:13px;color:#F2AD88;font-weight:700">FIXED TURNKEY INVESTMENT</div>
+          <div class="mono" style="font-size:40px;font-weight:700;color:#FFFFFF;margin:6px 0">$14,800</div>
+          <div style="font-size:13.5px;color:#C6D7D2;margin-bottom:18px">Optional multi-language localization (DE / FR / ES / JP): +$1,400 per language.</div>
+          <button type="button" class="btn accent" style="width:100%" data-open-modal="Full 8-SKU Turnkey System ($14,800)">Request Turnkey Scope Review</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-STEP PROCESS -->
+  <section class="sec alt" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Predictable Engineering Workflow</div>
+        <h2>How We Deliver Without Pulling Your Engineers Into Endless Meetings</h2>
+      </div>
+      <div class="step-grid">
+        <div class="step-card">
+          <div class="step-num">GATE 01 · DAY 1–2</div>
+          <h3>URL Audit &amp; Scope Lock</h3>
+          <p>Send your current website or PDF catalog. Before kickoff, we lock the exact SKU list, finish specs, and single point of contact.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">GATE 02 · DAY 3–5</div>
+          <h3>1-SKU Structural Sign-Off</h3>
+          <p>We deliver 1 complete flagship SKU (scene + web page + spec sheet). Batch production starts only after you approve geometry and lighting.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">GATE 03 · DAY 6–16</div>
+          <h3>Parallel Batch &amp; Build</h3>
+          <p>Visual rendering, technical copywriting, B2B web assembly, and 24-page CMYK catalog layout proceed against the locked master table.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">GATE 04 · DAY 17–21</div>
+          <h3>QA, Press Proof &amp; Handoff</h3>
+          <p>Cross-browser QA, inquiry routing verification, full Git repository transfer, and a 15-minute video showing how your staff updates products.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Clear Boundaries</div>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>What inputs do we need to provide from our factory?</summary>
+          <p>For the initial teardown, just your company URL and existing PDF catalog. Once we kick off, we only need clear multi-angle smartphone or studio photos of the selected SKUs (front, three-quarter, and key joints), basic dimension/material tables, and verified test certificates if cited.</p>
+        </details>
+        <details class="faq">
+          <summary>How do you handle physical print colors vs. backlit monitor renders?</summary>
+          <p>Web scenes are calibrated in sRGB, while your 24-page catalog is delivered in 300-DPI CMYK with 3mm bleed. Because paper stock and ink absorption vary by printer, we require ordering 1 physical press proof from your printer before running bulk copies.</p>
+        </details>
+        <details class="faq">
+          <summary>Do you fabricate certifications or performance test numbers?</summary>
+          <p>Never. Every load rating, weather-resistance figure, UL/CE/BIFMA citation, or lead-time statement published on your website or spec sheets is strictly sourced from documentation approved by your team.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>
+      <strong style="color:#FFFFFF">Zhendao Industrial Studio</strong> · B2B Product Visuals, Static Spec-Sheet Websites &amp; Print Catalogs
+    </div>
+    <div>
+      Direct Inquiries: <a href="mailto:hello@zhendao.tech" class="mono" style="color:#F2AD88">hello@zhendao.tech</a> · <a href="/llms.txt" class="mono">llms.txt</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Interactive Scope / Pilot Modal -->
+<div class="modal-backdrop" id="scope-modal" role="dialog" aria-label="Request Pilot or Scope Review">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <strong style="font-size:20px;color:var(--ink)">Start With a URL Review or 1-SKU Pilot</strong>
+      <button type="button" class="chip" id="btn-close-modal">Close ✕</button>
+    </div>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:16px">No automated mailing lists. Fill in 3 lines below to open a pre-formatted email to <span class="mono">hello@zhendao.tech</span> or copy the brief directly.</p>
+    <div class="field">
+      <label for="f-pkg">Selected Option</label>
+      <input type="text" id="f-pkg" value="1-SKU 72h Proof Pilot ($499)">
+    </div>
+    <div class="field">
+      <label for="f-url">Your Current Website URL or Product Category</label>
+      <input type="text" id="f-url" placeholder="e.g., https://yourfactory.com — Commercial Outdoor Seating">
+    </div>
+    <div class="field">
+      <label for="f-note">Target Trade Show or Timeline (Optional)</label>
+      <textarea id="f-note" rows="3" placeholder="e.g., Preparing 8 new SKUs for spring catalog and website refresh."></textarea>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+      <button type="button" class="btn accent" id="btn-send-mail">Open Email Client →</button>
+      <button type="button" class="btn ghost" id="btn-copy-brief">Copy Brief &amp; Email Address</button>
+    </div>
+    <p id="modal-status" style="font-size:13px;color:var(--ink);margin-top:10px;font-weight:600"></p>
+  </div>
+</div>
+
+<script>
+(function() {
+  // 1. Before/After Slider
+  const slider = document.getElementById('ba-slider');
+  const clip = document.getElementById('ba-clip');
+  const line = document.getElementById('ba-line');
+  const knob = document.getElementById('ba-knob');
+  function syncSlider() {
+    const v = slider.value;
+    clip.style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)';
+    line.style.left = v + '%';
+    knob.style.left = v + '%';
+  }
+  slider.addEventListener('input', syncSlider);
+  syncSlider();
+
+  // 2. Detail Loupe Zoom (max 1.32 <= 1.35 guard)
+  const imgBefore = document.getElementById('ba-before');
+  const imgAfter = document.getElementById('ba-after');
+  const zoomNote = document.getElementById('zoom-note');
+  document.querySelectorAll('#zoom-chips .chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#zoom-chips .chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const z = btn.dataset.z;
+      const org = btn.dataset.org;
+      imgBefore.style.transformOrigin = org;
+      imgAfter.style.transformOrigin = org;
+      imgBefore.style.transform = z === '1' ? 'none' : 'scale(' + z + ')';
+      imgAfter.style.transform = z === '1' ? 'none' : 'scale(' + z + ')';
+      zoomNote.textContent = btn.dataset.note;
+    });
+  });
+
+  // 3. 1-to-4 Deliverable Switcher
+  const OUT_DATA = {
+    web: {
+      kicker: 'DELIVERABLE 01 · B2B PRODUCT PAGE',
+      title: 'Built for Commercial Buyers Who Need Specs in 90 Seconds',
+      desc: 'Hospitality procurement teams and distributors hate emailing just to ask seat height or carton CBM. Every product page pairs high-resolution architectural scenes with clear metric/imperial dimensions, frame finish specs, and a model-prepopulated RFQ form.',
+      bullets: [
+        'Zero-bloat static architecture: loads rapidly across North America and Europe',
+        'One-click printable A4/Letter specification sheet for internal buyer sign-off',
+        'Simple spreadsheet-like content editor + 15-minute screen-recorded handoff'
+      ],
+      meta: 'Sample Model: TK-LS04 Teak & Aluminum 4-Piece Lounge Set'
+    },
+    print: {
+      kicker: 'DELIVERABLE 02 · 24-PAGE PRINT CATALOG',
+      title: '300-DPI CMYK Trade Show Lookbook & Specification Binder',
+      desc: 'Left-hand spread establishes architectural mood; right-hand grid presents clean dimension line art, finish swatches, and container loading quantities. Delivered with 3mm bleed ready for your commercial press.',
+      bullets: [
+        'Consistent typography and model numbering synced 1:1 with your website',
+        'High-resolution CMYK PDF/X-4 press files plus editable layout package',
+        '1 physical press proof recommended prior to bulk print run'
+      ],
+      meta: 'Press Format: A4 Landscape or US Letter · 300 DPI CMYK + 3mm Bleed'
+    },
+    dist: {
+      kicker: 'DELIVERABLE 03 · DISTRIBUTOR & PORTAL KIT',
+      title: 'Ready-to-Upload Dealer & Marketplace Visual Assets',
+      desc: 'Give your regional reps, dealers, and B2B marketplace listings a complete folder of pre-sized hero banners, white-background cutouts, macro material closeups, and dimension callout cards.',
+      bullets: [
+        'Standardized aspect ratios (16:9, 4:3, 1:1) organized cleanly by SKU code',
+        'Eliminates sloppy cropping by downstream dealers and sales reps',
+        'Delivered in both web-optimized WebP and uncompressed PNG/TIFF'
+      ],
+      meta: 'Asset Structure: /SKU-Code/01-Hero, 02-Angle, 03-Macro, 04-Dimensions'
+    },
+    ai: {
+      kicker: 'DELIVERABLE 04 · SEARCH & AI SPECIFICATION LAYER',
+      title: 'Make Technical Parameters Readable to Search & AI Procurement Tools',
+      desc: 'When commercial buyers query Google, Bing, ChatGPT, or Perplexity for specific frame alloys, fast-dry foam specs, or MOQ ranges, PDF-only catalogs are invisible. We expose verified specs in clean HTML and structured schema.',
+      bullets: [
+        'Clean HTML specification tables paired with Product & FAQPage JSON-LD',
+        'Machine-readable /llms.txt catalog index summarizing capabilities and MOQs',
+        'Strictly grounded in factory-verified specs—zero exaggerated claims'
+      ],
+      meta: 'Technical Layer: Semantic HTML5 Tables + Schema.org JSON-LD + /llms.txt'
+    }
+  };
+
+  document.querySelectorAll('#out-tabs .out-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('#out-tabs .out-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const d = OUT_DATA[tab.dataset.out];
+      document.getElementById('out-kicker').textContent = d.kicker;
+      document.getElementById('out-title').textContent = d.title;
+      document.getElementById('out-desc').textContent = d.desc;
+      document.getElementById('out-meta').textContent = d.meta;
+      const ul = document.getElementById('out-list');
+      ul.innerHTML = d.bullets.map(b => '<li>' + b + '</li>').join('');
+    });
+  });
+
+  // 4. Live Printable Spec Sheet Download
+  function downloadSpecSheet() {
+    const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Specification Sheet - Model TK-LS04</title>
+    <style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:800px;margin:28px auto;padding:32px;border:1px solid #D5CEC0;color:#1E2422}
+    .top{display:flex;justify-content:space-between;border-bottom:2px solid #163835;padding-bottom:12px;margin-bottom:18px}
+    h1{font-size:22px;color:#163835;margin:4px 0}table{width:100%;border-collapse:collapse;margin-top:16px}
+    th,td{border:1px solid #DDD6C6;padding:10px 12px;text-align:left;font-size:13.5px}th{background:#FAF7EF;color:#163835;width:30%}
+    @media print{body{border:none;margin:0;padding:12px}.noprint{display:none}}</style></head><body>
+    <div class="noprint" style="background:#F2ECE0;padding:10px 14px;border-radius:6px;margin-bottom:16px;font-size:13px">
+      <strong>Interactive Demo Spec Sheet:</strong> Press <code>Ctrl+P</code> / <code>Cmd+P</code> to save as A4 or US Letter PDF.
+    </div>
+    <div class="top">
+      <div><div style="font-size:11px;font-weight:700;color:#C85D37;letter-spacing:.08em">COMMERCIAL PRODUCT SPECIFICATION SHEET</div>
+      <h1>TK-LS04 Architectural Teak &amp; Mesh 4-Piece Lounge Set</h1></div>
+      <div style="text-align:right;font-size:12px;color:#556560">Zhendao Industrial Studio<br>Demo Output Sample</div>
+    </div>
+    <table>
+      <tr><th>Set Configuration</th><td>1 × 3-Seater Sofa, 2 × Lounge Armchairs, 1 × Powder-Coated Aluminum Coffee Table</td></tr>
+      <tr><th>Overall Dimensions</th><td>3-Seater: 2180 × 860 × 780 mm (85.8" × 33.9" × 30.7")<br>Armchair: 780 × 860 × 780 mm (30.7" × 33.9" × 30.7")<br>Coffee Table: 1100 × 700 × 380 mm (43.3" × 27.6" × 15.0")</td></tr>
+      <tr><th>Frame &amp; Joinery</th><td>2.0 mm architectural-grade powder-coated aluminum; kiln-dried Burmese teak arm caps</td></tr>
+      <tr><th>Sling &amp; Cushioning</th><td>UV-stabilized outdoor architectural mesh; removable solution-dyed olefin covers with quick-dry reticulated foam</td></tr>
+      <tr><th>Commercial Terms</th><td>Mixed-container MOQ supported; finish samples &amp; CAD blocks available on request (subject to factory confirmation)</td></tr>
+    </table></body></html>`;
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'TK-LS04-Commercial-Spec-Sheet.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+  document.getElementById('btn-hero-spec').addEventListener('click', downloadSpecSheet);
+  document.getElementById('btn-panel-spec').addEventListener('click', downloadSpecSheet);
+
+  // 5. Scope / Pilot Modal
+  const modal = document.getElementById('scope-modal');
+  const fPkg = document.getElementById('f-pkg');
+  const fUrl = document.getElementById('f-url');
+  const fNote = document.getElementById('f-note');
+  const statusEl = document.getElementById('modal-status');
+
+  document.querySelectorAll('[data-open-modal]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      fPkg.value = btn.getAttribute('data-open-modal');
+      statusEl.textContent = '';
+      modal.classList.add('open');
+    });
+  });
+  document.getElementById('btn-close-modal').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+  function composeBody() {
+    return 'Selected Scope: ' + fPkg.value + '\nWebsite / Category: ' + (fUrl.value || 'Not specified') + '\nTimeline / Notes: ' + (fNote.value || 'Please send 1-page teardown & next steps.');
+  }
+  document.getElementById('btn-send-mail').addEventListener('click', () => {
+    const subj = encodeURIComponent('Scope Inquiry: ' + fPkg.value);
+    const body = encodeURIComponent(composeBody());
+    window.location.href = 'mailto:hello@zhendao.tech?subject=' + subj + '&body=' + body;
+  });
+  document.getElementById('btn-copy-brief').addEventListener('click', async () => {
+    const text = 'To: hello@zhendao.tech\n' + composeBody();
+    try {
+      await navigator.clipboard.writeText(text);
+      statusEl.textContent = 'Copied brief and hello@zhendao.tech to clipboard.';
+    } catch (_) {
+      statusEl.textContent = 'Please email hello@zhendao.tech directly.';
+    }
+  });
+})();
+</script>
+</body>
+</html>

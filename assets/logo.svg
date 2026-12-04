@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="36" height="36" role="img" aria-label="Zhendao Studio mark">
+  <defs><rect id="d" width="12" height="12" rx="1.4" fill="#163835"/></defs>
+  <g transform="translate(14 30) scale(.8)">
+    <use href="#d" x="0" y="0"/><use href="#d" x="19" y="0"/><use href="#d" x="38" y="0"/><use href="#d" x="57" y="0"/><use href="#d" x="76" y="0"/><use href="#d" x="95" y="0"/><use href="#d" x="114" y="0"/>
+    <use href="#d" x="0" y="19"/><use href="#d" x="19" y="19"/><use href="#d" x="38" y="19"/><use href="#d" x="57" y="19"/><use href="#d" x="76" y="19"/><use href="#d" x="95" y="19"/><use href="#d" x="114" y="19"/>
+    <use href="#d" x="0" y="38"/><use href="#d" x="19" y="38"/><use href="#d" x="38" y="38"/><use href="#d" x="57" y="38"/><use href="#d" x="76" y="38"/><use href="#d" x="95" y="38"/><use href="#d" x="114" y="38"/>
+    <use href="#d" x="0" y="57"/><use href="#d" x="19" y="57"/><use href="#d" x="38" y="57"/><use href="#d" x="57" y="57"/><use href="#d" x="76" y="57"/><use href="#d" x="95" y="57"/><use href="#d" x="114" y="57"/>
+    <use href="#d" x="0" y="76"/><use href="#d" x="19" y="76"/><use href="#d" x="38" y="76"/><use href="#d" x="57" y="76"/><use href="#d" x="76" y="76"/><use href="#d" x="95" y="76"/><use href="#d" x="114" y="76"/>
+    <use href="#d" x="0" y="95"/><use href="#d" x="19" y="95"/><use href="#d" x="38" y="95"/><use href="#d" x="57" y="95"/><use href="#d" x="76" y="95"/><use href="#d" x="95" y="95"/><use href="#d" x="114" y="95"/>
+    <use href="#d" x="0" y="114"/><use href="#d" x="19" y="114"/><use href="#d" x="38" y="114"/><use href="#d" x="57" y="114"/><use href="#d" x="76" y="114"/><use href="#d" x="95" y="114"/><use href="#d" x="114" y="114"/>
+  </g>
+  <rect x="120" y="16" width="12" height="12" rx="1.4" fill="#C85D37"/>
+</svg>

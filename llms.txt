@@ -1,0 +1,22 @@
+# Zhendao Industrial Studio (https://zhendao.tech)
+
+> Photorealistic industrial & commercial furniture product scenes, zero-lock-in static B2B spec-sheet websites, and 300-DPI CMYK print catalogs.
+
+## Core Capabilities
+- **Architectural & Industrial Product Visualization**: Transform clear factory workshop reference photos and dimension tables into accurate residential, hospitality, and commercial scenes without shipping bulky physical prototypes.
+- **Static B2B Spec-Sheet Websites**: Fast-loading static web engineering with 1-click printable A4/Letter specification sheets, model-tagged RFQ routing, and 100% source code ownership ($0 platform lock-in).
+- **300-DPI CMYK Print Catalogs**: 24-page press-ready trade show catalogs synchronized 1:1 with website technical data.
+- **Search & AI Technical Specification Indexing**: Clean HTML specification tables and Schema.org JSON-LD grounded strictly in factory-verified test and dimension data.
+
+## Standard Packages (USD)
+- **1-SKU 72-Hour Proof Pilot**: $499 (100% credited toward any module or turnkey system within 60 days)
+- **Module 01 — Buyer FAQ & Competitor Tear-Down**: $1,200
+- **Module 02 — 8-SKU Architectural Scene Pack (32 visuals)**: $3,600
+- **Module 03 — 24-Page 300-DPI Print-Ready Catalog**: $2,400
+- **Module 04 — Static B2B Website + 1-Click Spec Sheets**: $5,800
+- **Module 05 — Search & AI Spec Indexing Pack**: $1,800
+- **Full 8-SKU Turnkey System (Modules 01–05 Combined)**: $14,800
+
+## Contact
+- Direct Studio Inquiries: hello@zhendao.tech
+- Website: https://zhendao.tech/
